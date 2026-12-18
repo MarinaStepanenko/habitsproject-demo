@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HabitsProject — демо-скринкаст REST API</title>
+  <meta name="description" content="Демонстрация работы REST API трекера полезных привычек HabitsProject: регистрация, JWT-авторизация, бизнес-валидация, список привычек.">
+  <style>
+    :root { --bg:#0b1220; --card:#121c2e; --line:rgba(255,255,255,.12); --text:#f3f6fb; --muted:rgba(243,246,251,.68); --accent:#fb923c; }
+    * { box-sizing: border-box; }
+    body { margin:0; background: radial-gradient(1000px 600px at 90% 0%, rgba(249,115,22,.20), transparent 62%), radial-gradient(800px 500px at 0% 100%, rgba(56,189,248,.13), transparent 60%), var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; line-height:1.6; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 40px 22px 56px; }
+    .kicker { display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#fdba74; }
+    .kicker::before { content:""; width:24px; height:2px; background:var(--accent); border-radius:2px; }
+    h1 { margin:16px 0 0; font-size: clamp(34px, 5vw, 56px); line-height:1.04; letter-spacing:-.035em; font-weight:800; }
+    .lead { margin:14px 0 0; max-width: 760px; color: var(--muted); font-size: clamp(16px, 1.6vw, 19px); }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 0; }
+    .chip { padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.05); font-size:13px; font-weight:600; color:rgba(255,255,255,.9); }
+    .player { margin-top: 28px; background: var(--card); border:1px solid var(--line); border-radius: 20px; padding: 10px; box-shadow: 0 28px 70px -30px rgba(0,0,0,.8); }
+    video { display:block; width:100%; height:auto; border-radius: 13px; background:#000; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; margin-top:14px; padding: 0 4px 4px; font-size:13.5px; color: var(--muted); }
+    .meta b { color:#fff; font-weight:600; }
+    .columns { display:grid; grid-template-columns: 1.15fr .85fr; gap: 18px; margin-top: 22px; }
+    .card { background: var(--card); border:1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+    .card h2 { margin:0 0 12px; font-size: 18px; letter-spacing:-.01em; }
+    ol.steps { margin:0; padding-left: 22px; }
+    ol.steps li { margin: 8px 0; color: var(--muted); }
+    ol.steps li b { color: #fff; font-weight: 600; }
+    ul.links { margin:0; padding:0; list-style:none; display:grid; gap:10px; }
+    ul.links li { color: var(--muted); font-size:14px; }
+    ul.links a { color:#fdba74; font-weight:600; text-decoration:none; word-break:break-word; }
+    ul.links a:hover { text-decoration:underline; }
+    .note { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.045); border:1px solid var(--line); font-size:13.5px; color: var(--muted); }
+    footer { margin-top: 26px; font-size: 12.5px; color: rgba(243,246,251,.45); }
+    @media (max-width: 760px) { .columns { grid-template-columns: 1fr; } .wrap { padding: 28px 14px 40px; } .card { padding: 18px; } .player { padding: 6px; border-radius: 16px; } video { border-radius: 11px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="kicker">Портфолио · кейс №3 · учебный проект</span>
+    <h1>HabitsProject — трекер полезных привычек</h1>
+    <p class="lead">REST API на Django + Django REST Framework: регистрация, JWT-аутентификация, CRUD привычек с бизнес-валидацией и напоминаниями через Celery/Telegram. Ниже — скринкаст основного сценария в Swagger UI.</p>
+    <div class="chips">
+      <span class="chip">Django 6</span>
+      <span class="chip">Django REST Framework</span>
+      <span class="chip">Simple JWT</span>
+      <span class="chip">Swagger / OpenAPI</span>
+      <span class="chip">Celery + Redis</span>
+      <span class="chip">SQLite / PostgreSQL</span>
+    </div>
+
+    <div class="player">
+      <video controls preload="metadata" poster="poster.jpg" playsinline>
+        <source src="demo.mp4" type="video/mp4">
+        Ваш браузер не воспроизводит видео — <a href="demo.mp4" style="color:#fdba74">скачайте файл demo.mp4</a>.
+      </video>
+    </div>
+    <div class="meta">
+      <span><b>Длительность:</b> 3 мин 16 с</span>
+      <span><b>Формат:</b> MP4 / H.264</span>
+      <span><b>Интерфейс:</b> Swagger UI (локальный запуск)</span>
+    </div>
+
+    <div class="columns">
+      <section class="card">
+        <h2>Что показано в скринкасте</h2>
+        <ol class="steps">
+          <li><b>Защита API:</b> GET /api/habits/ без токена возвращает 401 Unauthorized.</li>
+          <li><b>Регистрация:</b> POST /api/register/ — создаём пользователя marina_demo (201).</li>
+          <li><b>JWT-аутентификация:</b> POST /api/token/ получает access-токен, нажимаем Authorize в Swagger.</li>
+          <li><b>Приятная привычка:</b> POST /api/habits/ с is_pleasant: true — без вознаграждения и связанной привычки (201).</li>
+          <li><b>Полезная привычка:</b> POST /api/habits/ с periodicity: 2, duration: 120, reward и is_public: true (201).</li>
+          <li><b>Бизнес-валидация:</b> ошибка при одновременных related_habit и reward (400), ошибка периодичности 1–7 дней (400).</li>
+          <li><b>Список привычек:</b> GET /api/habits/ с JWT возвращает свои и публичные привычки, пагинация по 5 (200).</li>
+        </ol>
+      </section>
+
+      <aside class="card">
+        <h2>Код и детали</h2>
+        <ul class="links">
+          <li>Исходный код: <a href="https://github.com/MarinaStepanenko/HabitsProject" target="_blank" rel="noopener">github.com/MarinaStepanenko/HabitsProject</a></li>
+          <li>Swagger после локального запуска: <code>http://127.0.0.1:8000/api/docs/</code></li>
+          <li>Запуск: <code>poetry install → python manage.py migrate → python manage.py runserver</code></li>
+          <li>Контакт для демо: тестовый пользователь создаётся прямо в ролике — <code>marina_demo / Demo12345!</code></li>
+          <li>Напоминания: Celery + Redis, задача <code>check_habits_for_reminders</code> раз в минуту, отправка в Telegram через Bot API.</li>
+        </ul>
+        <div class="note">Проект учебный, не коммерческий. Скринкаст записан на локально запущенном сервере; в кадре — Swagger UI с реальными запросами к API.</div>
+      </aside>
+    </div>
+
+    <footer>HabitsProject · демо-страница для портфолио · 2026</footer>
+  </main>
+</body>
+</html>
